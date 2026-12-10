@@ -2,51 +2,92 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro de Préstamos de Libros</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Registro de Préstamos de Libros</h1>
+  <header class="encabezado">
+    <h1>Registro de Préstamos de Libros</h1>
+    <p>Sistema de gestión y consulta de préstamos bibliotecarios</p>
+  </header>
 
-  <form id="prestamoForm">
-    <label for="nombre">Nombre del Estudiante:</label>
-    <input type="text" id="nombre" name="nombre" required><br><br>
+  <main class="contenedor">
+    <section class="tarjeta">
+      <h2>Nuevo Préstamo</h2>
+      <form id="prestamoForm" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre del Estudiante</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            maxlength="150"
+            placeholder="Ej. Juan Esteban González"
+            required
+          >
+        </div>
 
-    <label for="titulo">Título del Libro:</label>
-    <input type="text" id="titulo" name="titulo" required><br><br>
+        <div class="campo">
+          <label for="titulo">Título del Libro</label>
+          <input
+            type="text"
+            id="titulo"
+            name="titulo"
+            maxlength="200"
+            placeholder="Ej. Ingeniería de Software"
+            required
+          >
+        </div>
 
-    <label for="fecha_prestamo">Fecha de Préstamo:</label>
-    <input type="date" id="fecha_prestamo" name="fecha_prestamo" required><br><br>
+        <div class="fila-fechas">
+          <div class="campo">
+            <label for="fecha_prestamo">Fecha de Préstamo</label>
+            <input type="date" id="fecha_prestamo" name="fecha_prestamo" required>
+          </div>
 
-    <label for="fecha_devolucion">Fecha de Devolución:</label>
-    <input type="date" id="fecha_devolucion" name="fecha_devolucion" required><br><br>
+          <div class="campo">
+            <label for="fecha_devolucion">Fecha de Devolución</label>
+            <input type="date" id="fecha_devolucion" name="fecha_devolucion" required>
+          </div>
+        </div>
 
-    <input type="button" value="Registrar Préstamo" onclick="registrarPrestamo()">
-  </form>
+        <input type="submit" value="Registrar Préstamo">
+      </form>
 
-  <div id="mensaje"></div>
+      <div id="mensaje" role="status" aria-live="polite"></div>
+    </section>
 
-  <hr>
+    <section class="tarjeta">
+      <div class="cabecera-tabla">
+        <h2>Listado de Préstamos Registrados</h2>
+        <button type="button" id="btnActualizar" class="btn-secundario">
+          Actualizar listado
+        </button>
+      </div>
 
-  <h2>Listado de Préstamos Registrados</h2>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Estudiante</th>
+              <th>Título del Libro</th>
+              <th>Fecha de Préstamo</th>
+              <th>Fecha de Devolución</th>
+            </tr>
+          </thead>
+          <tbody id="listaPrestamos">
+            <!-- Los registros se cargan dinámicamente desde conexion.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-  <table border="1" cellpadding="6" cellspacing="0">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Estudiante</th>
-        <th>Título del Libro</th>
-        <th>Fecha de Préstamo</th>
-        <th>Fecha de Devolución</th>
-      </tr>
-    </thead>
-    <tbody id="listaPrestamos">
-      <!-- Los registros se cargan dinámicamente desde conexion.js -->
-    </tbody>
-  </table>
-
-  <br>
-  <button type="button" onclick="listarPrestamos()">Actualizar listado</button>
-  <br>
+  <footer class="pie-pagina">
+    Desarrollo de Software Orientado a la Web — UNIMINUTO
+  </footer>
 
   <script src="conexion.js"></script>
 </body>

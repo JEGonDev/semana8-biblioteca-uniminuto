@@ -1,0 +1,334 @@
+/* 1. Variables globales y reinicio del modelo de caja */
+:root {
+  --color-primario: #4e0bea;
+  --color-primario-hover: #0015b3;
+  --color-fondo: #f0f2f5;
+  --color-superficie: #ffffff;
+  --color-superficie-suave: #f8f9fa;
+  --color-texto: #1f2937;
+  --color-texto-secundario: #4b5563;
+  --color-borde: #d1d5db;
+  --color-exito-bg: #dcfce7;
+  --color-exito-texto: #166534;
+  --color-exito-borde: #86efac;
+  --color-error-bg: #fee2e2;
+  --color-error-texto: #991b1b;
+  --color-error-borde: #fca5a5;
+  --radio: 8px;
+  --sombra: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --transicion: 0.2s ease-in-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Encabezado y estructura principal (CSS Grid) */
+.encabezado {
+  background: linear-gradient(135deg, var(--color-primario-hover), var(--color-primario));
+  color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+h1 {
+  text-align: center;
+  font-size: 1.75rem;
+  margin-bottom: 6px;
+}
+
+.encabezado p {
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1120px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  flex: 1;
+}
+
+.tarjeta {
+  min-width: 0;
+  width: 100%;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+
+.tarjeta h2 {
+  font-size: 1.2rem;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-fondo);
+  color: var(--color-texto);
+}
+
+/* 3. Estilos del formulario (base del anexo + mejoras UX) */
+form {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f4f4f4;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.campo {
+  min-width: 0;
+  margin-bottom: 15px;
+}
+
+.fila-fechas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-texto);
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-texto);
+  background-color: #ffffff;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+input[type="date"] {
+  padding: 10px 8px;
+}
+
+input[type="text"]:focus-visible,
+input[type="date"]:focus-visible {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.22);
+}
+
+/* 4. Botones e interacciones (:hover y :active) */
+input[type="submit"] {
+  width: 100%;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform 0.1s ease;
+}
+
+input[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+input[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+.btn-secundario {
+  background-color: var(--color-superficie-suave);
+  color: var(--color-primario);
+  border: 1px solid var(--color-primario);
+  padding: 7px 14px;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.btn-secundario:hover {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+/* 5. Retroalimentación de estado (#mensaje) */
+#mensaje {
+  padding: 10px 14px;
+  margin-top: 14px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+#mensaje:empty {
+  display: none;
+}
+
+#mensaje.exito {
+  background-color: var(--color-exito-bg);
+  color: var(--color-exito-texto);
+  border-color: var(--color-exito-borde);
+}
+
+#mensaje.error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-texto);
+  border-color: var(--color-error-borde);
+}
+
+/* 6. Tabla de préstamos (Flexbox, cebra y scroll horizontal) */
+.cabecera-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-fondo);
+}
+
+.cabecera-tabla h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.tabla-contenedor {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 6px;
+  border: 1px solid var(--color-borde);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+thead {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--color-superficie-suave);
+}
+
+tbody tr:hover {
+  background-color: #e8f2ff;
+  transition: background-color var(--transicion);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td:first-child {
+  font-weight: 700;
+  color: var(--color-primario-hover);
+}
+
+.fila-estado {
+  text-align: center;
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+  padding: 20px;
+}
+
+/* 7. Pie de página y diseño adaptable (@media) */
+.pie-pagina {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+@media (max-width: 860px) {
+  .contenedor {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 20px auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .encabezado {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .contenedor {
+    padding: 0 12px;
+    gap: 16px;
+  }
+
+  .tarjeta {
+    padding: 16px;
+  }
+
+  form {
+    padding: 16px;
+  }
+
+  .fila-fechas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .cabecera-tabla {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
